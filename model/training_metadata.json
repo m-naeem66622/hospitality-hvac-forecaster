@@ -1,0 +1,82 @@
+{
+  "datasets": [
+    {
+      "name": "Hotel booking demand (H1/H2)",
+      "citation": "Antonio, N., Almeida, A., & Nunes, L. (2019). Hotel booking demand datasets. Data in Brief, 22, 41-49. DOI:10.1016/j.dib.2018.11.126",
+      "access": "Curated mirror: R4DS TidyTuesday (same CSV as Data in Brief companion)"
+    },
+    {
+      "name": "UCI Energy Efficiency",
+      "citation": "Tsanas, A., & Xifara, A. (2012). Accurate quantitative estimation of energy performance of residential buildings using statistical machine learning tools. Energy and Buildings, 49, 560-567. UCI ML Repository ID 242. DOI:10.24432/C51307",
+      "access": "https://archive.ics.uci.edu/dataset/242/energy+efficiency"
+    }
+  ],
+  "demand_target_definition": "log1p(adr) where adr>0, canceled removed, adr winsorized 99.5%",
+  "demand_split_rule": "Train+cal on arrival_date_year<2017 (last 12pct of ordered pool=calibration); test year==2017",
+  "demand_metrics": {
+    "test_mae_logadr_tree": 0.24590587622475052,
+    "test_r2_logadr_tree": 0.5043487866115051,
+    "test_mae_logadr_ridge": 0.3089772327436354,
+    "test_r2_logadr_ridge": 0.22745415421216897,
+    "conformal_abs_residual_q90_log": 0.5829592226871327,
+    "n_train": 42865,
+    "n_cal": 5846,
+    "n_test": 24301
+  },
+  "demand_feature_cols": [
+    "month_num",
+    "guests",
+    "stay_nights",
+    "hotel"
+  ],
+  "conformal_abs_residual_q90_log": 0.5829592226871327,
+  "energy_metrics": {
+    "cv_mae_heating_mean": 0.27391019154016066,
+    "cv_mae_cooling_mean": 0.5780910291466715,
+    "cv_r2_heating_mean": 0.9982695969254409,
+    "cv_r2_cooling_mean": 0.9915910837742032,
+    "fit_mae_heating": 0.1464974417741895,
+    "fit_mae_cooling": 0.2717247022598565,
+    "feature_names": [
+      "X1",
+      "X2",
+      "X3",
+      "X4",
+      "X5",
+      "X6",
+      "X7",
+      "X8"
+    ],
+    "target_names": [
+      "Y1",
+      "Y2"
+    ],
+    "n_samples": 768
+  },
+  "energy_feature_names": [
+    "X1",
+    "X2",
+    "X3",
+    "X4",
+    "X5",
+    "X6",
+    "X7",
+    "X8"
+  ],
+  "policy_defaults": {
+    "floor": 0.38,
+    "ceiling": 1.12,
+    "gamma": 1.15
+  },
+  "default_building_features": {
+    "X1": 0.75,
+    "X2": 673.75,
+    "X3": 318.5,
+    "X4": 183.75,
+    "X5": 5.25,
+    "X6": 3.5,
+    "X7": 0.25,
+    "X8": 3.0
+  },
+  "integration_note": "ADR predicts commercial rate pressure on realized stays; empirical CDF maps ADR to [0,1] intensity; policy multiplier scales UCI physics loads (not meter data)."
+}
