@@ -233,7 +233,7 @@ This framework demonstrates how predictive analytics can support sustainable ene
 
 **ASSIGNMENT TITLE**
 
-***Energy Efficiency Optimization using Hotel Booking Demand Prediction: Product Prototype and Technical Report***
+**_Energy Efficiency Optimization using Hotel Booking Demand Prediction: Product Prototype and Technical Report_**
 
 ### Assignment introduction
 
@@ -301,7 +301,7 @@ The prototype must be submitted as a compressed ZIP file containing all necessar
 Project_Name.zip
 ├── app.py
 ├── requirements.txt
-├── README.txt
+├── README.md
 ├── model/ (optional)
 ├── data/ (optional)
 ├── notebook/ (optional)
@@ -316,9 +316,8 @@ Project_Name.zip
 - **requirements.txt:**  
   A list of all required Python libraries to ensure reproducibility.
 
-- **README.txt:**  
+- **README.md:**  
   A document providing clear instructions on:
-
   - Project objective
   - Tools and technologies used
   - Installation steps
@@ -336,3 +335,11 @@ Project_Name.zip
 Students are encouraged to deploy their application using Streamlit Cloud or any suitable platform and provide a live application link.
 
 This allows for easier accessibility and evaluation of the system without local setup.
+
+---
+
+## Live application (this implementation)
+
+**Streamlit Community Cloud:** [https://hospitality-hvac-forecaster.streamlit.app/](https://hospitality-hvac-forecaster.streamlit.app/)
+
+The same URL is recorded in `project_info.json` and `README.md`.

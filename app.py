@@ -34,10 +34,22 @@ def main() -> None:
         initial_sidebar_state="expanded",
     )
 
-    st.title("Hotel demand × building energy")
+    hdr_l, hdr_r = st.columns([0.78, 0.22], vertical_alignment="bottom")
+    with hdr_l:
+        st.title("Hotel demand × building energy")
+    with hdr_r:
+        if st.button(
+            "Technical Report",
+            type="primary",
+            use_container_width=True,
+            key="open_technical_report",
+            help="Full HTML write-up: design, metrics, project notes.",
+        ):
+            st.switch_page("pages/1_Technical_Report.py")
     st.caption(
         "Trusted data: Antonio et al. (2019) hotel bookings · UCI Energy Efficiency (DOI 10.24432/C51307)"
     )
+    st.divider()
 
     try:
         art = _artifacts()
@@ -142,15 +154,13 @@ def main() -> None:
             }
         )
 
-    with st.expander("Integrity notes (read this in demos)"):
+    with st.expander("Limitations (read before using numbers)"):
         st.markdown(
             """
-- **ADR ≠ occupancy count.** Here ADR is a *transparent commercial-pressure proxy*
-  learned from realized stays; intensity is its rank vs historical ADR on the training years.
-- **UCI loads ≠ your hotel’s kWh meter.** They are physics-based simulation targets for
-  a *representative* envelope; the product scales that baseline under demand stress.
-- **Uncertainty** is a split-conformal style band from held-out ordered calibration rows
-  (see `training_metadata.json`), not a full Bayesian posterior.
+- **ADR is not the same as head-count occupancy.** It is used here as a simple pressure signal from realised stays;
+  intensity is where predicted ADR sits compared with ADR on the training years.
+- **UCI loads are not your building’s kWh.** They come from the published simulation study; this app only scales those values for stress testing.
+- **ADR bands** use a wide residual band on the log scale from a held-out calibration slice (see `training_metadata.json`); treat them as rough, not exact intervals.
             """.strip()
         )
 

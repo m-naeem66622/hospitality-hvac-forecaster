@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download (if needed), train demand + energy models, persist artifacts + metadata."""
+"""Download data if missing, train both models, save joblib files and training_metadata.json."""
 
 from __future__ import annotations
 
@@ -72,8 +72,8 @@ def main() -> None:
         .astype(float)
         .to_dict(),
         "integration_note": (
-            "ADR predicts commercial rate pressure on realized stays; empirical CDF maps "
-            "ADR to [0,1] intensity; policy multiplier scales UCI physics loads (not meter data)."
+            "ADR from the booking model feeds a 0–1 intensity via rank in the training ADR list; "
+            "the policy multiplier scales UCI heating and cooling (simulation, not a real meter)."
         ),
     }
     METADATA_JSON.write_text(json.dumps(meta, indent=2), encoding="utf-8")

@@ -21,7 +21,7 @@ def policy_multiplier(
 ) -> float:
     """
     Nonlinear occupancy-style scaling: marginal load tapers at very high demand.
-    Documented in README / report (not a raw linear multiply).
+    Documented in README.md / report (not a raw linear multiply).
     """
     t = float(np.clip(intensity, 0.0, 1.0))
     shaped = t**gamma

@@ -1,0 +1,3 @@
+# Multipage: use in-app links (header) instead of duplicating nav in the sidebar.
+[client]
+showSidebarNavigation = false
